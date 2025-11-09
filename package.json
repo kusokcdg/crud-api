@@ -4,8 +4,8 @@
   "description": "implementation task 'CRUD API' of course Node in rs-school",
   "main": "index.js",
   "scripts": {
-    "start:dev": "npx tsx watch src/index.ts",
-    "start:prod": "tsc && node dist/index.js",
+    "start:dev": "npx tsx watch --env-file=.env src/index.ts",
+    "start:prod": "tsc && node --env-file=.env dist/index.js",
     "lint": "eslint . --ext .ts ",
     "lint:fix": "eslint . --ext .ts --fix",
     "format": "prettier --write ."
