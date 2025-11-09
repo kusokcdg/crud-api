@@ -1,6 +1,6 @@
 import { createServer, IncomingMessage, ServerResponse } from 'node:http';
 import type { HttpResponse } from './interfaces/server.js';
-import { create, findAll, remove, ROUTE } from './api-user.js';
+import { create, findAll, findOne, remove, ROUTE, update } from './api-user.js';
 
 const PORT: number = Number(process.env?.PORT) || 4000;
 
@@ -28,10 +28,16 @@ const handleRequest = async (req: IncomingMessage): Promise<HttpResponse> => {
   };
 
   switch (req.method) {
-    case 'GET':
-      return findAll();
+    case 'GET': {
+      const remainUrl = req.url.slice(ROUTE.length);
+      if (remainUrl === '') return findAll();
+      return findOne(remainUrl);
+    }
     case 'POST': {
       return await create(req);
+    }
+    case 'PUT': {
+      return await update(req, req.url);
     }
     case 'DELETE': {
       return remove(req.url);

@@ -22,22 +22,19 @@ export const isCreateUser = (obj: unknown): obj is User => {
   );
 };
 
-export const isUser = (obj: unknown): obj is User => {
-  if (typeof obj !== 'object' && obj === null) return false;
+export const isUpdateUser = (obj: unknown): obj is User => {
+  if (typeof obj !== 'object' || obj === null) return false;
   const o = obj as {
-    id: unknown;
     username: unknown;
     age: unknown;
     hobbies: unknown;
     [key: string]: unknown;
   };
   const isOnlyIncludeKeys = Object.keys(o).every((key) =>
-    ['id', 'username', 'age', 'hobbies'].includes(key),
+    ['username', 'age', 'hobbies'].includes(key),
   );
   return (
     isOnlyIncludeKeys &&
-    typeof o.id === 'string' &&
-    UUID_REGEXP.test(o.id) &&
     typeof o.username === 'string' &&
     typeof o.age === 'number' &&
     Array.isArray(o.hobbies) &&
